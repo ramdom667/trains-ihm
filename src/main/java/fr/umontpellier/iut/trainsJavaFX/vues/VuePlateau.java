@@ -52,7 +52,8 @@ public class VuePlateau extends Pane {
             loader.load();
         } catch (IOException e) {
             e.printStackTrace();
-        }        scaleTuile = new Scale();
+        }
+        scaleTuile = new Scale();
         tuiles.getTransforms().add(scaleTuile);
     }
 
@@ -128,6 +129,7 @@ public class VuePlateau extends Pane {
                         x + "," + (y + 2 * plateau.getDepY()) + " z"
         );
         tuilePlateau.getChildren().add(hexagone);
+        hexagone.setOpacity(0);
 
         int numJoueur = 0;
         List<? extends IJoueur> lesJoueurs = GestionJeu.getJeu().getJoueurs();
