@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.text.Normalizer;
 import java.util.Locale;
 
+import fr.umontpellier.iut.trainsJavaFX.GestionJeu;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
 import javafx.beans.property.IntegerProperty;
 import javafx.event.EventHandler;
@@ -45,6 +46,14 @@ public class VueCarte extends Pane {
         createBindings();
     }
 
+    public IntegerProperty nbCartePresenteProperty() {
+        return nbCartePresente;
+    }
+
+    public ImageView getImageCarte() {
+        return imageCarte;
+    }
+
     public static String convertirNomCarte(String nomCarte) {
         String noAccents = Normalizer.normalize(nomCarte, Normalizer.Form.NFD).replaceAll("\\p{InCombiningDiacriticalMarks}+", "");
         return noAccents.toLowerCase(Locale.ROOT).replace(' ', '_');
@@ -53,6 +62,13 @@ public class VueCarte extends Pane {
     public void createBindings(){
         imageCarte.setImage(new Image("images/cartes/" + convertirNomCarte(carte.getNom()) + ".jpg"));
         nbCarte.textProperty().bind(nbCartePresente.asString());
+        this.setOnMouseEntered(e -> {
+            GestionJeu.getVueCarteEnGrand().setVueCarte(this);
+            GestionJeu.getVueCarteEnGrand().setVisible(true);
+        });
+        this.setOnMouseExited(e -> {
+            GestionJeu.getVueCarteEnGrand().setVisible(false);
+        });
     }
 
     public Label getNbCarte() {
