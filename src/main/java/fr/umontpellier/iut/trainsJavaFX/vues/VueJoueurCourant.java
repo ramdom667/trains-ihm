@@ -47,6 +47,8 @@ public class VueJoueurCourant extends HBox {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+        creerBindings();
     }
 
     public void creerBindings() {
@@ -58,12 +60,11 @@ public class VueJoueurCourant extends HBox {
                 
                 cartesEnMain.getChildren().clear();
                 for (Carte carte : newValue.mainProperty()) {
-                    VueCarte vueCarte = new VueCarte(carte);
+                    VueCarte vueCarte = new VueCarte(carte, new SimpleIntegerProperty(5));
                     vueCarte.setOnMouseClicked(mouseEvent -> {
                         System.out.println("Carte de la main choisie");
                         newValue.uneCarteDeLaMainAEteChoisie(carte.getNom());
                     });
-                    vueCarte.createBindings(new SimpleIntegerProperty(5));
                     cartesEnMain.getChildren().add(vueCarte);
                 }
             }
@@ -79,9 +80,15 @@ public class VueJoueurCourant extends HBox {
                 System.out.println("La main a changé");
                 c.next();
                 if (c.wasRemoved()) {
-                    System.out.println("Un ou plusieurs éléments ont été retiré de la main");
+                    System.out.println("Un ou plusieurs éléments ont été retirés de la main");
                     for (Carte carte : c.getRemoved()) {
                         cartesEnMain.getChildren().remove(trouverVueCarte(carte));
+                    }
+                }
+                if (c.wasAdded()) {
+                    System.out.println("Un ou plusieurs éléments ont été ajoutés de la main");
+                    for (Carte carte : c.getAddedSubList()) {
+                        cartesEnMain.getChildren().add(new VueCarte(carte, new SimpleIntegerProperty(8)));
                     }
                 }
             }

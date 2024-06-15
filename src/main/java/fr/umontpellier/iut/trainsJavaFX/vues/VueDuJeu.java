@@ -42,8 +42,6 @@ public class VueDuJeu extends BorderPane {
         plateau.prefWidthProperty().bind(getScene().widthProperty());
         plateau.prefHeightProperty().bind(getScene().heightProperty());
         plateau.creerBindings();
-
-        joueurCourant.creerBindings();
     }
 
     public IJeu getJeu() {
