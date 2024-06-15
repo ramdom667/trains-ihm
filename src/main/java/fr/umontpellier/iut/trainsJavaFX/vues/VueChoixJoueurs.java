@@ -58,6 +58,8 @@ public class VueChoixJoueurs extends Stage {
         plateau.getSelectionModel().selectFirst();
 
         creerlistener();
+
+        nbjoueurs.setValue(2);
     }
 
     public void creerlistener(){
