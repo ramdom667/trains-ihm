@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+
+<Pane id="cartePane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="391.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Circle fill="#a4a4a4" layoutX="343.0" layoutY="474.0" radius="45.0" stroke="BLACK" strokeType="INSIDE" />
+      <Label id="nbcarte" alignment="CENTER" graphicTextGap="0.0" layoutX="293.0" layoutY="422.0" prefHeight="104.0" prefWidth="98.0" text="99" textAlignment="CENTER">
+         <font>
+            <Font size="62.0" />
+         </font>
+      </Label>
+   </children>
+</Pane>
