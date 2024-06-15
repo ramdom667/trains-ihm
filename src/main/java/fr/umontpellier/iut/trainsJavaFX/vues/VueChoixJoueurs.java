@@ -31,13 +31,13 @@ public class VueChoixJoueurs extends Stage {
     private ComboBox<String> plateau;
 
     @FXML
-    private Button Debuter;
+    private Button debuter;
 
     @FXML
     private VBox listeJoueurs;
 
     @FXML
-    private Slider nbjoueurs;
+    private Slider nbJoueurs;
 
     private final ObservableList<String> nomsJoueurs;
 
@@ -57,17 +57,17 @@ public class VueChoixJoueurs extends Stage {
         plateau.getItems().addAll(Plateau.OSAKA.getNomVille(), Plateau.TOKYO.getNomVille());
         plateau.getSelectionModel().selectFirst();
 
-        creerlistener();
+        creerListener();
 
-        nbjoueurs.setValue(2);
+        nbJoueurs.setValue(2);
     }
 
-    public void creerlistener(){
-        nbjoueurs.valueProperty().addListener(new ChangeListener<Number>() {
+    public void creerListener(){
+        nbJoueurs.valueProperty().addListener(new ChangeListener<Number>() {
             @Override
             public void changed(ObservableValue<? extends Number> observableValue, Number oldValue, Number newValue) {
                 listeJoueurs.getChildren().clear();
-                for(int i=0 ;i<nbjoueurs.getValue(); i++){
+                for(int i=0 ;i<nbJoueurs.getValue(); i++){
                     Label l=new Label("Joueur "+(i+1));
                     TextField t= new TextField();
                     listeJoueurs.getChildren().add(new HBox(l,t));
@@ -75,7 +75,7 @@ public class VueChoixJoueurs extends Stage {
             }
         });
 
-        Debuter.setOnAction(event ->{
+        debuter.setOnAction(event ->{
             setListeDesNomsDeJoueurs();
         });
 
@@ -118,7 +118,7 @@ public class VueChoixJoueurs extends Stage {
      * Retourne le nombre de participants à la partie que l'utilisateur a renseigné
      */
     protected int getNombreDeJoueurs() {
-        return (int) nbjoueurs.getValue();
+        return (int) nbJoueurs.getValue();
     }
 
     /**
