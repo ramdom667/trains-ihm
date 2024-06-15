@@ -64,11 +64,12 @@ public class VueChoixJoueurs extends Stage {
         nbjoueurs.valueProperty().addListener(new ChangeListener<Number>() {
             @Override
             public void changed(ObservableValue<? extends Number> observableValue, Number oldValue, Number newValue) {
-            for(double i=0 ;i<nbjoueurs.getValue(); i++){
-                Label l=new Label("Joueurs "+i);
-                TextField t= new TextField();
-                listeJoueurs.getChildren().add(new HBox(l,t));
-            }
+                listeJoueurs.getChildren().clear();
+                for(int i=0 ;i<nbjoueurs.getValue(); i++){
+                    Label l=new Label("Joueur "+(i+1));
+                    TextField t= new TextField();
+                    listeJoueurs.getChildren().add(new HBox(l,t));
+                }
             }
         });
 
