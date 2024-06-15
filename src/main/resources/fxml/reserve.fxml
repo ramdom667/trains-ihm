@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<fx:root type="GridPane" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<fx:root hgap="2.0" type="GridPane" vgap="2.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
    <rowConstraints>
       <RowConstraints />
       <RowConstraints />
@@ -17,4 +18,7 @@
       <ColumnConstraints />
       <ColumnConstraints />
    </columnConstraints>
+   <padding>
+      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+   </padding>
 </fx:root>
