@@ -1,8 +1,11 @@
 package fr.umontpellier.iut.trainsJavaFX.vues;
 
+import java.io.IOException;
+
 import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
@@ -13,19 +16,23 @@ import javafx.scene.layout.Pane;
  * On y définit le listener à exécuter lorsque cette carte a été choisie par l'utilisateur
  */
 public class VueCarte extends Pane {
-
     @FXML
-    Pane cartePane;
-
-    @FXML
-    Label nbcarte;
+    private Label nbcarte;
 
     private final Carte carte;
 
     public VueCarte(Carte carte) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/Carte.fxml"));
+            loader.setRoot(this);
+            loader.setController(this);
+            loader.load();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
         this.carte = carte;
-        cartePane.setStyle("-fx-background-image: url('/images/cartes/"+carte.getNom()+".jpg')");
-        nbcarte.setText("1");
+        this.setStyle("-fx-background-image: '/images/cartes/"+carte.getNom()+".jpg'");
     }
 
     public Label getNbcarte() {
