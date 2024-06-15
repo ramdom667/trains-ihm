@@ -6,7 +6,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<fx:root id="cartePane" maxHeight="200.0" maxWidth="182.86" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="107.14" type="Pane" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
+<fx:root id="cartePane" maxHeight="200.0" maxWidth="182.86" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="107.14" type="Pane" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
    <children>
       <ImageView fx:id="imageCarte" fitHeight="150.0" fitWidth="108.0" pickOnBounds="true" preserveRatio="true" />
       <Circle fill="#a4a4a4" layoutX="88.0" layoutY="132.0" radius="16.0" stroke="BLACK" strokeType="INSIDE" />
