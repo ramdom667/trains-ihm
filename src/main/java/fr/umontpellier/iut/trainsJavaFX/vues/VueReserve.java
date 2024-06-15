@@ -30,7 +30,7 @@ public class VueReserve extends GridPane {
                 Carte carte = GestionJeu.getJeu().getReserve().get(i*4+j);
                 IntegerProperty nbCarte = new SimpleIntegerProperty();
                 
-                this.add(new VueCarte(carte, new SimpleIntegerProperty(1)), i, j);
+                this.add(new VueCarte(carte, new SimpleIntegerProperty(1)), i*4, j);
             }
         }
     }
