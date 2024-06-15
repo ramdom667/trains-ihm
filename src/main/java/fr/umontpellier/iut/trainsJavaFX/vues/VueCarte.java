@@ -1,5 +1,6 @@
 package fr.umontpellier.iut.trainsJavaFX.vues;
 
+import fr.umontpellier.iut.trainsJavaFX.GestionJeu;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -24,7 +25,7 @@ public class VueCarte extends Pane {
 
     public VueCarte(Carte carte) {
         this.carte = carte;
-        cartePane.setStyle("-fx-background-image: url('/images/cartes/"+carte.getNom()+".jpg')");
+        cartePane.setStyle("-fx-background-image: '/images/cartes/"+carte.getNom()+".jpg'");
         nbcarte.setText("1");
     }
 
