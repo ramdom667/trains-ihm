@@ -26,9 +26,11 @@ public class VueCarte extends Pane {
     @FXML
     private Label nbCarte;
 
+    private IntegerProperty nbCartePresente;
+
     private final Carte carte;
 
-    public VueCarte(Carte carte) {
+    public VueCarte(Carte carte, IntegerProperty nbCarte) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/carte.fxml"));
             loader.setRoot(this);
@@ -37,8 +39,10 @@ public class VueCarte extends Pane {
         } catch (IOException e) {
             e.printStackTrace();
         }
-
+        nbCartePresente = nbCarte;
         this.carte = carte;
+
+        createBindings();
     }
 
     public static String convertirNomCarte(String nomCarte) {
@@ -46,9 +50,9 @@ public class VueCarte extends Pane {
         return noAccents.toLowerCase(Locale.ROOT).replace(' ', '_');
     }
 
-    public void createBindings(IntegerProperty nbCarteInteger){
+    public void createBindings(){
         imageCarte.setImage(new Image("images/cartes/" + convertirNomCarte(carte.getNom()) + ".jpg"));
-        nbCarte.textProperty().bind(nbCarteInteger.asString());
+        nbCarte.textProperty().bind(nbCartePresente.asString());
     }
 
     public Label getNbCarte() {
