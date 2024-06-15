@@ -17,25 +17,31 @@ import javafx.scene.layout.*;
  * (le joueur courant, ses cartes en main, son score, ...)
  * ainsi que les listeners à exécuter lorsque ces éléments changent
  */
-public class VueDuJeu extends BorderPane {
+public class VueDuJeu extends VBox {
 
     private final IJeu jeu;
     private VuePlateau plateau;
     private VueJoueurCourant joueurCourant;
     private VueAutresJoueurs autresJoueurs;
+    private VueReserve reserve;
     private VueResultats resultats;
 
     public VueDuJeu(IJeu jeu) {
         this.jeu = jeu;
+
         plateau = new VuePlateau();
         Pane contener = new Pane();
         contener.getChildren().add(plateau);
-        setCenter(contener);
+
+        reserve = new VueReserve();
+
+        HBox hboxPlateauReserve = new HBox(contener, reserve);
 
         joueurCourant = new VueJoueurCourant();
-        setBottom(joueurCourant);
 
         autresJoueurs = new VueAutresJoueurs();
+        
+        getChildren().addAll(hboxPlateauReserve, joueurCourant, autresJoueurs);
     }
 
     public void creerBindings() {
