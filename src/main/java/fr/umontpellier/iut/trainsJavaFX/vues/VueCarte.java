@@ -2,6 +2,10 @@ package fr.umontpellier.iut.trainsJavaFX.vues;
 
 import fr.umontpellier.iut.trainsJavaFX.GestionJeu;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.collections.ObservableList;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -23,10 +27,14 @@ public class VueCarte extends Pane {
 
     private final Carte carte;
 
-    public VueCarte(Carte carte) {
+    public VueCarte(Carte carte, IntegerProperty nbCarte) {
         this.carte = carte;
         cartePane.setStyle("-fx-background-image: '/images/cartes/"+carte.getNom()+".jpg'");
-        nbcarte.setText("1");
+        createbindings(nbCarte);
+    }
+
+    public void createbindings(IntegerProperty nbCarte){
+        nbcarte.textProperty().bind(nbCarte.asString());
     }
 
     public Label getNbcarte() {
