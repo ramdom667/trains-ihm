@@ -6,7 +6,6 @@ import fr.umontpellier.iut.trainsJavaFX.mecanique.Joueur;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.plateau.Plateau;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.plateau.Tuile;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.plateau.TuileVille;
-import javafx.beans.binding.DoubleBinding;
 import javafx.collections.SetChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -80,7 +79,7 @@ public class VuePlateau extends Pane {
     private void bindRedimensionEtCentragePlateau() {
         mapVille.fitWidthProperty().bind(((Region) getParent()).widthProperty());
         mapVille.fitHeightProperty().bind(((Region) getParent()).heightProperty());
-        mapVille.layoutXProperty().bind(new DoubleBinding() { // Pour maintenir le plateau au centre
+        /*mapVille.layoutXProperty().bind(new DoubleBinding() { // Pour maintenir le plateau au centre
             {
                 super.bind(widthProperty(),heightProperty());
             }
@@ -96,7 +95,8 @@ public class VuePlateau extends Pane {
             protected double computeValue() {
                 return mapVille.getBoundsInParent().getMinX();
             }
-        });
+        });*/
+        // Je ne veux pas le centrer !!
     }
 
     private void construirePlateau() {
