@@ -24,6 +24,11 @@ public class TrainsIHM extends Application {
 
     private final boolean avecVueChoixJoueurs = false;
 
+    private final ListChangeListener<String> quandLesNomsJoueursSontDefinis = change -> {
+        if (!vueChoixJoueurs.getNomsJoueurs().isEmpty())
+            demarrerPartie();
+    };
+
     @Override
     public void start(Stage primaryStage) {
         this.primaryStage = primaryStage;
@@ -76,11 +81,6 @@ public class TrainsIHM extends Application {
         });
         primaryStage.show();
     }
-
-    private final ListChangeListener<String> quandLesNomsJoueursSontDefinis = change -> {
-        if (!vueChoixJoueurs.getNomsJoueurs().isEmpty())
-            demarrerPartie();
-    };
 
     public void arreterJeu() {
 /*        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);

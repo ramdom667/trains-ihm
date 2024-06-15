@@ -7,6 +7,7 @@ import fr.umontpellier.iut.trainsJavaFX.GestionJeu;
 import fr.umontpellier.iut.trainsJavaFX.IJoueur;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.Joueur;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.ListChangeListener;
@@ -25,13 +26,14 @@ import javafx.scene.layout.HBox;
  * On y définit les bindings sur le joueur courant, ainsi que le listener à exécuter lorsque ce joueur change
  */
 public class VueJoueurCourant extends HBox {
+    @FXML
     private Label instruction;
-    private Label nomJoueur;
     @FXML
     private Button passer;
+    @FXML
     private HBox cartesEnMain;
 
-    EventHandler<? super MouseEvent> actionPasserParDefaut = (mouseEvent -> {
+    private EventHandler<? super MouseEvent> actionPasserParDefaut = (mouseEvent -> {
         System.out.println("Vous avez choisi Passer");
         GestionJeu.getJeu().passerAEteChoisi();
     });
@@ -45,17 +47,6 @@ public class VueJoueurCourant extends HBox {
         } catch (IOException e) {
             e.printStackTrace();
         }
-
-        nomJoueur = new Label();
-        nomJoueur.setStyle("-fx-font-size:30");
-        getChildren().add(nomJoueur);
-
-        instruction = new Label();
-        instruction.setStyle("-fx-font-size:20");
-        getChildren().add(instruction);
-
-        cartesEnMain = new HBox();
-        getChildren().add(cartesEnMain);
     }
 
     public void creerBindings() {
@@ -64,54 +55,38 @@ public class VueJoueurCourant extends HBox {
             @Override
             public void changed(ObservableValue<? extends IJoueur> observable, IJoueur oldValue, IJoueur newValue) {
                 System.out.println("JoueurCourant a changé");
-                nomJoueur.setText("Joueur courant : " + newValue.getNom());
-
+                
                 cartesEnMain.getChildren().clear();
                 for (Carte carte : newValue.mainProperty()) {
-                    Button b = new Button(carte.getNom());
-                    b.setOnMouseClicked(mouseEvent -> {
+                    VueCarte vueCarte = new VueCarte(carte);
+                    vueCarte.setOnMouseClicked(mouseEvent -> {
                         System.out.println("Carte de la main choisie");
-                        newValue.uneCarteDeLaMainAEteChoisie(b.getText());;
+                        newValue.uneCarteDeLaMainAEteChoisie(carte.getNom());
                     });
-                    cartesEnMain.getChildren().add(b);
+                    vueCarte.createBindings(new SimpleIntegerProperty(5));
+                    cartesEnMain.getChildren().add(vueCarte);
                 }
             }
         });
         
         instruction.textProperty().bind(GestionJeu.getJeu().instructionProperty());
 
-        passer.setOnMouseClicked(actionPasserParDefaut);
+        //passer.setOnMouseClicked(actionPasserParDefaut);
 
-        ListChangeListener<Carte> changeListenerMain = new ListChangeListener<>() {
-            @Override
-            public void onChanged(Change<? extends Carte> c) {
-                System.out.println("La main a changé");
-                c.next();
-                if (c.wasRemoved()) {
-                    System.out.println("Un ou plusieurs éléments ont été retiré de la main");
-                    for (Carte carte : c.getRemoved()) {
-                        cartesEnMain.getChildren().remove(trouverBoutonCarte(carte));
-                    }
-                }
-            }
-        };
-        for (IJoueur joueur : GestionJeu.getJeu().getJoueurs()) {
-            Joueur j = (Joueur) joueur;
-            j.getMain().addListener(changeListenerMain);
-        }
+        
     }
 
-    private Button trouverBoutonCarte(Carte carteATrouver) {
+    private VueCarte trouverVueCarte(Carte carteATrouver) {
         Integer idASupprimer = null;
         for (Node node : cartesEnMain.getChildren()) {
-            Button button = (Button) node;
-            if (button.getText().equals(carteATrouver.getNom())) {
-                idASupprimer = cartesEnMain.getChildren().indexOf(button);
+            VueCarte vueCarte = (VueCarte) node;
+            if (vueCarte.getCarte().getNom().equals(carteATrouver.getNom())) {
+                idASupprimer = cartesEnMain.getChildren().indexOf(vueCarte);
                 break;
             }
         }
         if (Objects.isNull(idASupprimer))
             return null;
-        return (Button) cartesEnMain.getChildren().get(idASupprimer);
+        return (VueCarte) cartesEnMain.getChildren().get(idASupprimer);
     }
 }

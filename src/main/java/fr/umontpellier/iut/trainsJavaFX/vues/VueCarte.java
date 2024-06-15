@@ -1,6 +1,8 @@
 package fr.umontpellier.iut.trainsJavaFX.vues;
 
 import java.io.IOException;
+import java.text.Normalizer;
+import java.util.Locale;
 
 import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
 import javafx.beans.property.IntegerProperty;
@@ -8,6 +10,8 @@ import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 
@@ -18,13 +22,15 @@ import javafx.scene.layout.Pane;
  */
 public class VueCarte extends Pane {
     @FXML
-    private Label nbcarte;
+    private ImageView imageCarte;
+    @FXML
+    private Label nbCarte;
 
     private final Carte carte;
 
-    public VueCarte(Carte carte, IntegerProperty nbCarte) {
+    public VueCarte(Carte carte) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/Carte.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/carte.fxml"));
             loader.setRoot(this);
             loader.setController(this);
             loader.load();
@@ -33,20 +39,28 @@ public class VueCarte extends Pane {
         }
 
         this.carte = carte;
-        this.setStyle("-fx-background-image: '/images/cartes/"+carte.getNom()+".jpg'");
-        createbindings(nbCarte);
     }
 
-    public void createbindings(IntegerProperty nbCarte){
-        nbcarte.textProperty().bind(nbCarte.asString());
+    public static String convertirNomCarte(String nomCarte) {
+        String noAccents = Normalizer.normalize(nomCarte, Normalizer.Form.NFD).replaceAll("\\p{InCombiningDiacriticalMarks}+", "");
+        return noAccents.toLowerCase(Locale.ROOT).replace(' ', '_');
     }
 
-    public Label getNbcarte() {
-        return nbcarte;
+    public void createBindings(IntegerProperty nbCarteInteger){
+        imageCarte.setImage(new Image("images/cartes/" + convertirNomCarte(carte.getNom()) + ".jpg"));
+        nbCarte.textProperty().bind(nbCarteInteger.asString());
+    }
+
+    public Label getNbCarte() {
+        return nbCarte;
     }
 
     public void setCarteChoisieListener(EventHandler<MouseEvent> quandCarteEstChoisie) {
         setOnMouseClicked(quandCarteEstChoisie);
+    }
+
+    public Carte getCarte() {
+        return carte;
     }
 
 }

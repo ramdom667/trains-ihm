@@ -1,6 +1,11 @@
 package fr.umontpellier.iut.trainsJavaFX.vues;
 
+import java.util.ArrayList;
+
 import fr.umontpellier.iut.trainsJavaFX.*;
+import fr.umontpellier.iut.trainsJavaFX.mecanique.Joueur;
+import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
+import javafx.collections.ListChangeListener;
 import javafx.scene.layout.*;
 
 /**
@@ -24,8 +29,8 @@ public class VueDuJeu extends BorderPane {
         this.jeu = jeu;
         plateau = new VuePlateau();
         Pane contener = new Pane();
-        setCenter(contener);
         contener.getChildren().add(plateau);
+        setCenter(contener);
 
         joueurCourant = new VueJoueurCourant();
         setBottom(joueurCourant);
@@ -37,6 +42,26 @@ public class VueDuJeu extends BorderPane {
         plateau.prefWidthProperty().bind(getScene().widthProperty());
         plateau.prefHeightProperty().bind(getScene().heightProperty());
         plateau.creerBindings();
+
+        joueurCourant.creerBindings();
+
+        /*ListChangeListener<Carte> changeListenerMain = new ListChangeListener<>() {
+            @Override
+            public void onChanged(Change<? extends Carte> c) {
+                System.out.println("La main a changé");
+                c.next();
+                if (c.wasRemoved()) {
+                    System.out.println("Un ou plusieurs éléments ont été retiré de la main");
+                    for (Carte carte : c.getRemoved()) {
+                        cartesEnMain.getChildren().remove(trouverVueCarte(carte));
+                    }
+                }
+            }
+        };
+        for (IJoueur joueur : GestionJeu.getJeu().getJoueurs()) {
+            Joueur j = (Joueur) joueur;
+            j.getMain().addListener(changeListenerMain);
+        }*/
     }
 
     public IJeu getJeu() {
