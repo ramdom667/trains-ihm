@@ -44,24 +44,6 @@ public class VueDuJeu extends BorderPane {
         plateau.creerBindings();
 
         joueurCourant.creerBindings();
-
-        /*ListChangeListener<Carte> changeListenerMain = new ListChangeListener<>() {
-            @Override
-            public void onChanged(Change<? extends Carte> c) {
-                System.out.println("La main a changé");
-                c.next();
-                if (c.wasRemoved()) {
-                    System.out.println("Un ou plusieurs éléments ont été retiré de la main");
-                    for (Carte carte : c.getRemoved()) {
-                        cartesEnMain.getChildren().remove(trouverVueCarte(carte));
-                    }
-                }
-            }
-        };
-        for (IJoueur joueur : GestionJeu.getJeu().getJoueurs()) {
-            Joueur j = (Joueur) joueur;
-            j.getMain().addListener(changeListenerMain);
-        }*/
     }
 
     public IJeu getJeu() {
