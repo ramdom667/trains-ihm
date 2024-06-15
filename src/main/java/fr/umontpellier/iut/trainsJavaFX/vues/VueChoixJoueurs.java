@@ -1,6 +1,5 @@
 package fr.umontpellier.iut.trainsJavaFX.vues;
 
-import fr.umontpellier.iut.trainsJavaFX.TrainsIHM;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.plateau.Plateau;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -9,7 +8,6 @@ import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -19,7 +17,6 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -32,11 +29,10 @@ public class VueChoixJoueurs extends Stage {
 
     @FXML
     private ComboBox<String> plateau;
+
     @FXML
     private Button Debuter;
 
-    @FXML
-    private GridPane gridpane;
     @FXML
     private VBox listeJoueurs;
 
@@ -47,14 +43,20 @@ public class VueChoixJoueurs extends Stage {
 
     public VueChoixJoueurs() {
         try {
-            gridpane = FXMLLoader.load(getClass().getClassLoader().getResource("fxml/choixJoueur.fxml"));
-            this.setScene(new Scene(gridpane));
+            FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/choixJoueur.fxml"));
+            GridPane gridPane = new GridPane();
+            loader.setRoot(gridPane);
+            loader.setController(this);
+            loader.load();
+            setScene(new Scene(gridPane));
         } catch (IOException e) {
             e.printStackTrace();
         }
+
         nomsJoueurs = FXCollections.observableArrayList();
         plateau.getItems().addAll(Plateau.OSAKA.getNomVille(), Plateau.TOKYO.getNomVille());
         plateau.getSelectionModel().selectFirst();
+
         creerlistener();
     }
 
@@ -69,6 +71,7 @@ public class VueChoixJoueurs extends Stage {
             }
             }
         });
+
         Debuter.setOnAction(event ->{
             setListeDesNomsDeJoueurs();
         });
