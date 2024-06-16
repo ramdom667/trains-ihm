@@ -2,12 +2,14 @@ package fr.umontpellier.iut.trainsJavaFX;
 
 import fr.umontpellier.iut.trainsJavaFX.vues.VueCarteEnGrand;
 import fr.umontpellier.iut.trainsJavaFX.vues.VueChoix;
+import fr.umontpellier.iut.trainsJavaFX.vues.VueDuJeu;
 
 public class GestionJeu {
 
     private static IJeu jeu;
     private static VueCarteEnGrand vueCarteEnGrand;
     private static VueChoix vueChoix;
+    private static VueDuJeu vueDuJeu;
 
     public static void setJeu(IJeu jeu) {
         if (jeu != null)
@@ -32,5 +34,13 @@ public class GestionJeu {
 
     public static VueChoix getVueChoix() {
         return vueChoix;
+    }
+
+    public static void setVueDuJeu(VueDuJeu vueDuJeu) {
+        GestionJeu.vueDuJeu = vueDuJeu;
+    }
+
+    public static VueDuJeu getVueDuJeu() {
+        return vueDuJeu;
     }
 }
