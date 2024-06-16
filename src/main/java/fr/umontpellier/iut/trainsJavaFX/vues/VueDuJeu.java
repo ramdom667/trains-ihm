@@ -52,7 +52,7 @@ public class VueDuJeu extends StackPane {
         rot.setRight(reserve);
         rot.setBottom(vboxJoueurs);
 
-        this.getChildren().addAll(rot, vueChoix, vueCarteEnGrand);
+        this.getChildren().addAll(rot, vueCarteEnGrand, vueChoix);
         setAlignment(vueChoix, Pos.BOTTOM_LEFT);
         
         vueCarteEnGrand.setVisible(false);

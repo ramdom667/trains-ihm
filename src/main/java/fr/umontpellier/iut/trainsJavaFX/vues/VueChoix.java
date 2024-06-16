@@ -79,6 +79,8 @@ public class VueChoix extends VBox {
                         for (Carte carte : GestionJeu.getJeu().joueurCourantProperty().get().defausseProperty()) {
                             if (carte.getTypes().contains(TypeCarte.TRAIN)) {
                                 VueCarte vueCarte = new VueCarte(carte, new SimpleIntegerProperty(GestionJeu.getJeu().joueurCourantProperty().get().defausseProperty().count(carte.getNom())));
+                                vueCarte.setPrefSize(vueCarte.getPrefWidth()*1.5, vueCarte.getPrefHeight()*1.5);
+                                vueCarte.setPreviewable(false);
                                 if(!choix.getChildren().contains(vueCarte)){
                                     vueCarte.setOnMouseClicked(mouseEvent -> {
                                         System.out.println("Carte de la défausse choisie");
@@ -90,6 +92,25 @@ public class VueChoix extends VBox {
                         }
                     }
                 } 
+                else if (nomCarte.get().equals("Parc d'attractions") || nomCarte.get().equals("Échangeur")) {
+                    if (!GestionJeu.getJeu().joueurCourantProperty().get().cartesEnJeuProperty().isEmpty()) {
+                        choix.getChildren().clear();
+                        for (Carte carte : GestionJeu.getJeu().joueurCourantProperty().get().cartesEnJeuProperty()) {
+                            if (carte.getTypes().contains(TypeCarte.TRAIN)) {
+                                VueCarte vueCarte = new VueCarte(carte, new SimpleIntegerProperty(GestionJeu.getJeu().joueurCourantProperty().get().cartesEnJeuProperty().count(carte.getNom())));
+                                vueCarte.setPrefSize(vueCarte.getPrefWidth()*1.5, vueCarte.getPrefHeight()*1.5);
+                                vueCarte.setPreviewable(false);
+                                if(!choix.getChildren().contains(vueCarte)){
+                                    vueCarte.setOnMouseClicked(mouseEvent -> {
+                                        System.out.println("Carte de la défausse choisie");
+                                        GestionJeu.getJeu().uneCarteAChoisirChoisie(carte.getNom());
+                                    });
+                                    choix.getChildren().add(vueCarte);
+                                }
+                            }
+                        }
+                    }
+                }// Il manque le cas de Centre de Renseignement, Horaires Estivaux, Centre de Contrôle et Feu de Signalisation que je n'ai pas réussi à faire (ceux d'aux dessus ne foncitonnent que partiellement ne plus)
             }
             
         });

@@ -7,9 +7,7 @@ import java.util.Objects;
 
 import fr.umontpellier.iut.trainsJavaFX.GestionJeu;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
-import javafx.beans.binding.Bindings;
 import javafx.beans.property.IntegerProperty;
-import javafx.beans.property.SimpleBooleanProperty;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -17,20 +15,22 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Pane;
+import javafx.scene.layout.AnchorPane;
 
 /**
  * Cette classe représente la vue d'une carte.
  * <p>
  * On y définit le listener à exécuter lorsque cette carte a été choisie par l'utilisateur
  */
-public class VueCarte extends Pane {
+public class VueCarte extends AnchorPane {
     @FXML
     private ImageView imageCarte;
     @FXML
     private Label nbCarte;
 
     private IntegerProperty nbCartePresente;
+
+    private boolean previewable = true;
 
     private final Carte carte;
 
@@ -49,6 +49,10 @@ public class VueCarte extends Pane {
         createBindings();
     }
 
+    public void setPreviewable(boolean b) {
+        previewable = b;
+    }
+
     public IntegerProperty nbCartePresenteProperty() {
         return nbCartePresente;
     }
@@ -64,13 +68,18 @@ public class VueCarte extends Pane {
 
     public void createBindings(){
         imageCarte.setImage(new Image("images/cartes/" + convertirNomCarte(carte.getNom()) + ".jpg"));
+        imageCarte.fitHeightProperty().bind(prefHeightProperty());
+        imageCarte.fitWidthProperty().bind(prefWidthProperty());
         nbCarte.textProperty().bind(nbCartePresente.asString());
         this.setOnMouseEntered(e -> {
-            GestionJeu.getVueCarteEnGrand().setVueCarte(this);
-            GestionJeu.getVueCarteEnGrand().setVisible(true);
+            if (previewable) {
+                GestionJeu.getVueCarteEnGrand().setVueCarte(this);
+                GestionJeu.getVueCarteEnGrand().setVisible(true);
+            }
         });
         this.setOnMouseExited(e -> {
-            GestionJeu.getVueCarteEnGrand().setVisible(false);
+            if (previewable)
+                GestionJeu.getVueCarteEnGrand().setVisible(false);
         });
     }
 
