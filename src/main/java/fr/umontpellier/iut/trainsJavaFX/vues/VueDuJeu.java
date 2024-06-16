@@ -24,7 +24,6 @@ public class VueDuJeu extends StackPane {
     private VueReserve reserve;
     private VBox vboxJoueurs;
     private VueChoix vueChoix;
-    private VueResultats vueResultats;
 
     public VueDuJeu(IJeu jeu) {
         rot = new BorderPane();
@@ -63,10 +62,6 @@ public class VueDuJeu extends StackPane {
         plateau.prefWidthProperty().bind(getScene().widthProperty());
         plateau.prefHeightProperty().bind(getScene().heightProperty());
         plateau.creerBindings();
-    }
-
-    public void ajouterResultats(VueResultats vueResultats) {
-        this.vueResultats = vueResultats;
     }
 
     public IJeu getJeu() {
