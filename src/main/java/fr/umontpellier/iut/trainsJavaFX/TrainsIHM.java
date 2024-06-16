@@ -64,8 +64,9 @@ public class TrainsIHM extends Application {
         jeu = new Jeu(nomsJoueurs, nomsCartes, plateau);
         GestionJeu.setJeu(jeu);
         VueDuJeu vueDuJeu = new VueDuJeu(jeu);
+        GestionJeu.setVueDuJeu(vueDuJeu);
         resultats = new VueResultats(this);
-        vueDuJeu.getChildren().add(resultats);
+        vueDuJeu.ajouterResultats(resultats);
 
 
         Scene scene = new Scene(vueDuJeu, Screen.getPrimary().getBounds().getWidth() * DonneesGraphiques.pourcentageEcran, Screen.getPrimary().getBounds().getHeight() * DonneesGraphiques.pourcentageEcran); // la scene doit être créée avant de mettre en place les bindings
