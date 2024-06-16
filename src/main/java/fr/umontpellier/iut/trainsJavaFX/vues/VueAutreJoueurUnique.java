@@ -2,17 +2,24 @@ package fr.umontpellier.iut.trainsJavaFX.vues;
 
 import java.io.IOException;
 
+import fr.umontpellier.iut.trainsJavaFX.GestionJeu;
 import fr.umontpellier.iut.trainsJavaFX.IJoueur;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.Joueur;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
 
-public class VueAutreJoueurUnique extends HBox {
+public class VueAutreJoueurUnique extends StackPane {
+    @FXML
+    private Rectangle rectangle;
     @FXML
     private Circle circle;
     @FXML
@@ -29,6 +36,7 @@ public class VueAutreJoueurUnique extends HBox {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
         this.joueur = joueur;
         switch (joueur.getCouleur()) {
             case BLEU:
@@ -48,6 +56,7 @@ public class VueAutreJoueurUnique extends HBox {
                 break;
         }
         nomJoueur.setText(joueur.getNom());
+        actif = new SimpleBooleanProperty();
         
         createBindings();
     }
@@ -56,5 +65,7 @@ public class VueAutreJoueurUnique extends HBox {
         circle.radiusProperty().bind(this.heightProperty().divide(2).subtract(10));
         pointVictoire.textProperty().bind(joueur.scoreProperty().asString());
         nbJetonsRail.textProperty().bind(joueur.nbJetonsRailsProperty().asString());
+        actif.bind(GestionJeu.getJeu().joueurCourantProperty().isEqualTo(joueur));
+        rectangle.visibleProperty().bind(Bindings.when(actif).then(true).otherwise(false));
     }
 }
