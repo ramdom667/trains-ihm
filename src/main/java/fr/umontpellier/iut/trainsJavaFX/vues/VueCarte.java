@@ -7,7 +7,9 @@ import java.util.Objects;
 
 import fr.umontpellier.iut.trainsJavaFX.GestionJeu;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -70,7 +72,6 @@ public class VueCarte extends Pane {
         this.setOnMouseExited(e -> {
             GestionJeu.getVueCarteEnGrand().setVisible(false);
         });
-
     }
 
     public Label getNbCarte() {

@@ -6,6 +6,7 @@ import fr.umontpellier.iut.trainsJavaFX.mecanique.plateau.Plateau;
 import fr.umontpellier.iut.trainsJavaFX.vues.DonneesGraphiques;
 import fr.umontpellier.iut.trainsJavaFX.vues.VueChoixJoueurs;
 import fr.umontpellier.iut.trainsJavaFX.vues.VueDuJeu;
+import fr.umontpellier.iut.trainsJavaFX.vues.VueResultats;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.ListChangeListener;
@@ -22,6 +23,8 @@ public class TrainsIHM extends Application {
     private Stage primaryStage;
     private Jeu jeu;
 
+    private VueResultats resultats ;
+
     private final boolean avecVueChoixJoueurs = true;
 
     private final ListChangeListener<String> quandLesNomsJoueursSontDefinis = change -> {
@@ -35,7 +38,7 @@ public class TrainsIHM extends Application {
         debuterJeu();
     }
 
-    private void debuterJeu() {
+    public void debuterJeu() {
         if (avecVueChoixJoueurs) {
             vueChoixJoueurs = new VueChoixJoueurs();
             vueChoixJoueurs.setNomsDesJoueursDefinisListener(quandLesNomsJoueursSontDefinis);
@@ -61,6 +64,8 @@ public class TrainsIHM extends Application {
         jeu = new Jeu(nomsJoueurs, nomsCartes, plateau);
         GestionJeu.setJeu(jeu);
         VueDuJeu vueDuJeu = new VueDuJeu(jeu);
+        resultats = new VueResultats(this);
+        vueDuJeu.getChildren().add(resultats);
 
 
         Scene scene = new Scene(vueDuJeu, Screen.getPrimary().getBounds().getWidth() * DonneesGraphiques.pourcentageEcran, Screen.getPrimary().getBounds().getHeight() * DonneesGraphiques.pourcentageEcran); // la scene doit être créée avant de mettre en place les bindings
