@@ -44,9 +44,9 @@ public class VueChoixJoueurs extends Stage {
     private final ObservableList<String> nomsJoueurs;
 
     public VueChoixJoueurs() {
+        GridPane gridPane = new GridPane();
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/choixJoueur.fxml"));
-            GridPane gridPane = new GridPane();
             loader.setRoot(gridPane);
             loader.setController(this);
             loader.load();
@@ -54,7 +54,8 @@ public class VueChoixJoueurs extends Stage {
         } catch (IOException e) {
             e.printStackTrace();
         }
-
+        setResizable(false);
+        gridPane.setStyle("-fx-background-image: url(\"images/icons/Trains.jpg\") ");
         nomsJoueurs = FXCollections.observableArrayList();
         plateau.getItems().addAll(Plateau.OSAKA.getNomVille(), Plateau.TOKYO.getNomVille());
         plateau.getSelectionModel().selectFirst();
