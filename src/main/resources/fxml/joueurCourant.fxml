@@ -6,15 +6,14 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<fx:root maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="184.0" prefWidth="825.0" type="HBox" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<fx:root maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" type="HBox" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox prefHeight="184.0" prefWidth="716.0">
+      <VBox>
          <children>
-            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
                <children>
                   <Label fx:id="instruction" text="instructions" />
                   <Button fx:id="passer" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" text="Passer" textAlignment="CENTER" />
@@ -23,33 +22,43 @@
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </VBox.margin>
             </HBox>
-            <HBox fx:id="cartesEnMain" prefHeight="241.0" prefWidth="625.0" />
+            <HBox fx:id="cartesEnMain" />
          </children>
       </VBox>
-      <VBox prefHeight="184.0" prefWidth="357.0">
+      <VBox>
          <children>
-            <Pane prefHeight="39.0" prefWidth="200.0">
+            <HBox alignment="CENTER" spacing="20.0">
                <children>
-                  <Label alignment="CENTER" contentDisplay="CENTER" layoutX="4.0" layoutY="2.0" prefHeight="33.0" prefWidth="64.0" text="Passif">
+                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="33.0" prefWidth="64.0" text="Passif">
                      <font>
-                        <Font size="18.0" />
+                        <Font name="System Bold" size="18.0" />
                      </font>
                   </Label>
-                  <ImageView fx:id="argent" fitHeight="26.0" fitWidth="33.0" layoutX="81.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="argent" fitHeight="26.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../images/icons/coins.png" />
-                     </image></ImageView>
-                  <ImageView fx:id="prail" fitHeight="26.0" fitWidth="33.0" layoutX="169.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
+                     </image>
+                  </ImageView>
+                  <Label fx:id="nbargent" alignment="CENTER" text="1">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <ImageView fx:id="prail" fitHeight="26.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../images/icons/rail.png" />
-                     </image></ImageView>
-                  <Label fx:id="nbargent" alignment="CENTER" layoutX="134.0" layoutY="11.0" prefHeight="17.0" prefWidth="0.0" text="1" />
-                  <Label fx:id="nbprail" alignment="CENTER" layoutX="213.0" layoutY="11.0" prefHeight="17.0" prefWidth="0.0" text="1" />
+                     </image>
+                  </ImageView>
+                  <Label fx:id="nbprail" alignment="CENTER" text="1">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
                </children>
-            </Pane>
-            <HBox prefHeight="114.0" prefWidth="252.0">
+            </HBox>
+            <HBox>
                <children>
-                  <VBox alignment="CENTER" prefHeight="106.0" prefWidth="84.0" spacing="13.0">
+                  <VBox alignment="CENTER" spacing="13.0">
                      <children>
                         <Label text="Pioche" />
                         <ImageView fx:id="pioche" fitHeight="150.0" fitWidth="84.0" pickOnBounds="true" preserveRatio="true">
@@ -57,7 +66,7 @@
                               <Image url="@../images/icons/pioche.png" />
                            </image>
                         </ImageView>
-                        <Label fx:id="nbpioche" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="87.0" text="Label" textAlignment="CENTER" />
+                        <Label fx:id="nbpioche" alignment="CENTER" contentDisplay="CENTER" text="Label" textAlignment="CENTER" />
                      </children>
                   </VBox>
                   <VBox alignment="CENTER" spacing="13.0">
@@ -68,7 +77,7 @@
                               <Image url="@../images/icons/pioche.png" />
                            </image>
                         </ImageView>
-                        <Label fx:id="nbdef" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="87.0" text="Label" textAlignment="CENTER" />
+                        <Label fx:id="nbdef" alignment="CENTER" contentDisplay="CENTER" text="Label" textAlignment="CENTER" />
                      </children>
                   </VBox>
                   <VBox alignment="CENTER" spacing="13.0">
@@ -79,7 +88,7 @@
                               <Image url="@../images/icons/pioche.png" />
                            </image>
                         </ImageView>
-                        <Label fx:id="nbrecu" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="87.0" text="Label" textAlignment="CENTER" />
+                        <Label fx:id="nbrecu" alignment="CENTER" contentDisplay="CENTER" text="Label" textAlignment="CENTER" />
                      </children>
                   </VBox>
                </children>

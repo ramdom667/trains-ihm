@@ -8,6 +8,7 @@ import fr.umontpellier.iut.trainsJavaFX.IJoueur;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.Joueur;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
 import javafx.beans.binding.Bindings;
+import javafx.beans.binding.StringBinding;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -84,6 +85,19 @@ public class VueJoueurCourant extends HBox {
                 }
             }
         });
+
+        StringBinding sb = new StringBinding() {
+            {
+                bind(GestionJeu.getJeu().joueurCourantProperty());
+            }
+
+            @Override
+            protected String computeValue() {
+                return CouleursJoueurs.couleursBackgroundJoueur.get(GestionJeu.getJeu().joueurCourantProperty().get().getCouleur());
+            }
+            
+        };
+        styleProperty().bind(Bindings.concat("-fx-background-color: ", sb));
         
         instruction.textProperty().bind(GestionJeu.getJeu().instructionProperty());
 
@@ -114,7 +128,8 @@ public class VueJoueurCourant extends HBox {
                     System.out.println("Un ou plusieurs éléments ont été ajoutés de la main");
                     for (Carte carte : c.getAddedSubList()) {
                         VueCarte view = new VueCarte(carte, new SimpleIntegerProperty(GestionJeu.getJeu().joueurCourantProperty().get().mainProperty().count(carte.getNom())));
-                        cartesEnMain.getChildren().add(view);
+                        if (!cartesEnMain.getChildren().contains(view))
+                            cartesEnMain.getChildren().add(view);
                     }
                 }
             }
