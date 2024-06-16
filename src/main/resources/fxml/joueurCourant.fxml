@@ -5,13 +5,15 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<fx:root maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" type="HBox" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
+
+<fx:root type="AnchorPane" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox>
+      <VBox AnchorPane.leftAnchor="0.0">
          <children>
             <HBox alignment="CENTER_LEFT" spacing="20.0">
                <children>
@@ -25,7 +27,7 @@
             <HBox fx:id="cartesEnMain" />
          </children>
       </VBox>
-      <VBox>
+      <VBox layoutX="142.0" AnchorPane.rightAnchor="0.0">
          <children>
             <HBox alignment="CENTER" spacing="20.0">
                <children>
@@ -93,6 +95,7 @@
                   </VBox>
                </children>
             </HBox>
-         </children></VBox>
+         </children>
+      </VBox>
    </children>
 </fx:root>
