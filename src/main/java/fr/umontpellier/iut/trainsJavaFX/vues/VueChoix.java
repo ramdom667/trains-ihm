@@ -1,0 +1,81 @@
+package fr.umontpellier.iut.trainsJavaFX.vues;
+
+import java.io.IOException;
+
+import fr.umontpellier.iut.trainsJavaFX.GestionJeu;
+import fr.umontpellier.iut.trainsJavaFX.IJoueur;
+import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.collections.ListChangeListener;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+
+public class VueChoix extends VBox {
+    @FXML
+    private HBox choix;
+    private StringProperty nomCarte;
+
+    public VueChoix() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/choixCartes.fxml"));
+            loader.setRoot(this);
+            loader.setController(this);
+            loader.load();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        nomCarte = new SimpleStringProperty();
+
+        createBindings();
+    }
+
+    public void setCarte(Carte c) {
+        nomCarte.set(c.getNom());
+    }
+
+    public void createBindings() {
+        GestionJeu.getJeu().joueurCourantProperty().addListener(new ChangeListener<>() {
+
+            @Override
+            public void changed(ObservableValue<? extends IJoueur> objectChanged, IJoueur oldValue, IJoueur newValue) {
+                GestionJeu.getJeu().joueurCourantProperty().get().cartesAChoisir().addListener(new ListChangeListener<>() {
+
+                    @Override
+                    public void onChanged(Change<? extends Carte> c) {
+                        if (!GestionJeu.getJeu().joueurCourantProperty().get().cartesAChoisir().isEmpty()) {
+                            for (Carte carte : GestionJeu.getJeu().joueurCourantProperty().get().cartesAChoisir()) {
+                                VueCarte view = new VueCarte(carte, new SimpleIntegerProperty(GestionJeu.getJeu().joueurCourantProperty().get().cartesAChoisir().count(carte.getNom())));
+                                if (!choix.getChildren().contains(view))
+                                    choix.getChildren().add(view);
+                                    view.setOnMouseClicked(e -> {
+                                        GestionJeu.getJeu().uneCarteAChoisirChoisie(view.getCarte().getNom());
+                                    });
+                            }
+                            setVisible(true);
+                        } else 
+                            setVisible(false);
+                        
+                    }
+                    
+                });
+            }
+            
+        });
+        
+        nomCarte.addListener(new ChangeListener<>() {
+
+            @Override
+            public void changed(ObservableValue<? extends String> arg0, String arg1, String arg2) {
+                
+            }
+            
+        });
+
+    }
+}
