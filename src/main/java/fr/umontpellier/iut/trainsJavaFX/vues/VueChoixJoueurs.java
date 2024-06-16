@@ -1,5 +1,7 @@
 package fr.umontpellier.iut.trainsJavaFX.vues;
 
+import fr.umontpellier.iut.trainsJavaFX.mecanique.ColorJoueur;
+import fr.umontpellier.iut.trainsJavaFX.mecanique.CouleurJoueur;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.plateau.Plateau;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -69,6 +71,7 @@ public class VueChoixJoueurs extends Stage {
                 listeJoueurs.getChildren().clear();
                 for(int i=0 ;i<nbJoueurs.getValue(); i++){
                     Label l=new Label("Joueur "+(i+1));
+                    l.setStyle("-fx-background-color: "+ ColorJoueur.values()[i]);
                     TextField t= new TextField();
                     listeJoueurs.getChildren().add(new HBox(l,t));
                 }

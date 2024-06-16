@@ -94,7 +94,7 @@ public class Jeu implements IJeu {
         // création des joueurs
         this.joueurs = new ArrayList<>();
         ArrayList<CouleurJoueur> couleurs = new ArrayList<>(List.of(CouleurJoueur.values()));
-        Collections.shuffle(couleurs);
+        //Collections.shuffle(couleurs); psk non je veux pas
         for (String nomJoueur : nomsJoueurs) {
             this.joueurs.add(new Joueur(this, nomJoueur, couleurs.remove(0)));
         }
