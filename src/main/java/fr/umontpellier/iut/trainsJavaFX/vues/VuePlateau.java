@@ -134,8 +134,16 @@ public class VuePlateau extends Pane {
         int numJoueur = 0;
         List<? extends IJoueur> lesJoueurs = GestionJeu.getJeu().getJoueurs();
         Tuile tuileJeu = GestionJeu.getJeu().getTuiles().get(numTuile);
+
+        // for (IJoueur j : lesJoueurs) {
+        //     Circle pionJoueur = creerPionJoueur(numJoueur, x + plateau.getDepX(), y + plateau.getDepY());
+        //     numJoueur++;
+        //     tuilePlateau.getChildren().add(pionJoueur);
+        //     ajouteRail(tuileJeu, (Joueur) j, pionJoueur);
+        // }
+
         for (IJoueur j : lesJoueurs) {
-            Circle pionJoueur = creerPionJoueur(numJoueur, x + plateau.getDepX(), y + plateau.getDepY());
+            ImageView pionJoueur = creerPionJoueur(j, numJoueur, x + plateau.getDepX(), y + plateau.getDepY());
             numJoueur++;
             tuilePlateau.getChildren().add(pionJoueur);
             ajouteRail(tuileJeu, (Joueur) j, pionJoueur);
@@ -196,6 +204,50 @@ public class VuePlateau extends Pane {
         Circle cerclePion = new Circle(centerX, centerY, radius);
         cerclePion.setFill(Color.TRANSPARENT);
         return cerclePion;
+    }
+
+    private void ajouteRail(Tuile t, Joueur j, ImageView pionJoueur) {
+        t.getRails().addListener((SetChangeListener<IJoueur>) change -> {
+            if (t.hasRail(j)) {
+                ajouteRailATuile(t, j, pionJoueur);
+            }
+        });
+    }
+
+    private ImageView creerPionJoueur(IJoueur joueur, int numPion, double centerX, double centerY) {
+        double posPion = DonneesGraphiques.posPion;
+        double radius = DonneesGraphiques.rayonPion;
+        switch (numPion) {
+            case 0 -> {
+                centerX -= posPion;
+                centerY -= posPion;
+            }
+            case 1 -> {
+                centerX += posPion;
+                centerY -= posPion;
+            }
+            case 2 -> {
+                centerX += posPion;
+                centerY += posPion * .55;
+            }
+            case 3 -> {
+                centerX -= posPion;
+                centerY += posPion * .55;
+            }
+        }
+        ImageView imageViewPion = new ImageView("images/icons/rail_" + joueur.getCouleur() + ".png");
+        imageViewPion.setX(centerX);
+        imageViewPion.setY(centerY);
+        imageViewPion.setFitHeight(radius*2);
+        imageViewPion.setFitWidth(radius*2);
+        imageViewPion.setPreserveRatio(true);
+        imageViewPion.setVisible(false);
+        return imageViewPion;
+    }
+
+    private void ajouteRailATuile(Tuile t, Joueur j, ImageView c) {
+        System.out.println("Un rail a été posé par le joueur " + j.getNom());
+        c.setVisible(true);
     }
 
     public void setDonneesPlateau(Plateau plateau) {
