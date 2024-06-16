@@ -63,7 +63,7 @@
                         <Label text="Pioche" />
                         <ImageView fx:id="pioche" fitHeight="150.0" fitWidth="84.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../images/icons/pioche.png" />
+                              <Image url="@../images/boutons/deck.png" />
                            </image>
                         </ImageView>
                         <Label fx:id="nbpioche" alignment="CENTER" contentDisplay="CENTER" text="Label" textAlignment="CENTER" />
@@ -74,7 +74,7 @@
                         <Label text="Defausse" />
                         <ImageView fx:id="defausse" fitHeight="150.0" fitWidth="84.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../images/icons/pioche.png" />
+                              <Image url="@../images/boutons/defausse.png" />
                            </image>
                         </ImageView>
                         <Label fx:id="nbdef" alignment="CENTER" contentDisplay="CENTER" text="Label" textAlignment="CENTER" />
