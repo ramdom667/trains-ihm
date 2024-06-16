@@ -4,22 +4,18 @@ import java.io.IOException;
 
 import fr.umontpellier.iut.trainsJavaFX.GestionJeu;
 import fr.umontpellier.iut.trainsJavaFX.IJoueur;
-import fr.umontpellier.iut.trainsJavaFX.mecanique.Joueur;
 import javafx.beans.binding.Bindings;
+import javafx.beans.binding.StringBinding;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
-import javafx.scene.shape.Rectangle;
 
-public class VueAutreJoueurUnique extends StackPane {
-    @FXML
-    private Rectangle rectangle;
+public class VueAutreJoueurUnique extends HBox {
     @FXML
     private Circle circle;
     @FXML
@@ -62,10 +58,25 @@ public class VueAutreJoueurUnique extends StackPane {
     }
 
     public void createBindings() {
-        circle.radiusProperty().bind(this.heightProperty().divide(2).subtract(10));
+        circle.radiusProperty().bind(this.heightProperty().divide(2).subtract(25));
+        circle.strokeWidthProperty().bind(Bindings.when(actif).then(5).otherwise(0));
+        actif.bind(GestionJeu.getJeu().joueurCourantProperty().isEqualTo(joueur));
+        StringBinding sb = new StringBinding() {
+            {
+                bind(GestionJeu.getJeu().joueurCourantProperty());
+            }
+
+            @Override
+            protected String computeValue() {
+                if (actif.get())
+                    return CouleursJoueurs.couleursBackgroundJoueur.get(GestionJeu.getJeu().joueurCourantProperty().get().getCouleur());
+                else
+                    return Color.TRANSPARENT.toString();
+            }
+            
+        };
+        styleProperty().bind(Bindings.concat("-fx-background-color: ", sb));
         pointVictoire.textProperty().bind(joueur.scoreProperty().asString());
         nbJetonsRail.textProperty().bind(joueur.nbJetonsRailsProperty().asString());
-        actif.bind(GestionJeu.getJeu().joueurCourantProperty().isEqualTo(joueur));
-        rectangle.visibleProperty().bind(Bindings.when(actif).then(true).otherwise(false));
     }
 }

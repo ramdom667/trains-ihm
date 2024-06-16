@@ -1,13 +1,7 @@
 package fr.umontpellier.iut.trainsJavaFX.vues;
 
-import java.util.ArrayList;
-
 import fr.umontpellier.iut.trainsJavaFX.*;
-import fr.umontpellier.iut.trainsJavaFX.mecanique.Joueur;
-import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
-import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.TrainDeMarchandises;
-import javafx.beans.property.SimpleIntegerProperty;
-import javafx.collections.ListChangeListener;
+import javafx.geometry.Pos;
 import javafx.scene.layout.*;
 
 /**
@@ -28,6 +22,7 @@ public class VueDuJeu extends StackPane {
     private VueJoueurCourant joueurCourant;
     private VueAutresJoueurs autresJoueurs;
     private VueReserve reserve;
+    private VBox vboxJoueurs;
     private VueResultats resultats;
 
     public VueDuJeu(IJeu jeu) {
@@ -44,12 +39,15 @@ public class VueDuJeu extends StackPane {
 
         autresJoueurs = new VueAutresJoueurs();
 
-        VBox vboxJoueurs = new VBox(joueurCourant, autresJoueurs);
+        vboxJoueurs = new VBox(joueurCourant, autresJoueurs);
+        vboxJoueurs.setAlignment(Pos.CENTER);
 
         vueCarteEnGrand = new VueCarteEnGrand();
         GestionJeu.setVueCarteEnGrand(vueCarteEnGrand);
+
         
         rot.setCenter(contener);
+        setAlignment(reserve, Pos.CENTER);
         rot.setRight(reserve);
         rot.setBottom(vboxJoueurs);
 

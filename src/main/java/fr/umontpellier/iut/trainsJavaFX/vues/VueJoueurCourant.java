@@ -1,7 +1,6 @@
 package fr.umontpellier.iut.trainsJavaFX.vues;
 
 import java.io.IOException;
-import java.util.*;
 
 import fr.umontpellier.iut.trainsJavaFX.GestionJeu;
 import fr.umontpellier.iut.trainsJavaFX.IJoueur;
@@ -9,23 +8,18 @@ import fr.umontpellier.iut.trainsJavaFX.mecanique.Joueur;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.StringBinding;
-import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.StringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.ListChangeListener;
-import javafx.collections.ObservableList;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 
 /**
@@ -33,7 +27,7 @@ import javafx.scene.layout.HBox;
  * <p>
  * On y définit les bindings sur le joueur courant, ainsi que le listener à exécuter lorsque ce joueur change
  */
-public class VueJoueurCourant extends HBox {
+public class VueJoueurCourant extends AnchorPane {
     @FXML
     private Label instruction,nbprail,nbargent,nbpioche,nbdef,nbrecu;
     @FXML
@@ -138,19 +132,5 @@ public class VueJoueurCourant extends HBox {
             Joueur j = (Joueur) joueur;
             j.getMain().addListener(changeListenerMain);
         }
-    }
-
-    private VueCarte trouverVueCarte(Carte carteATrouver) {
-        Integer idASupprimer = null;
-        for (Node node : cartesEnMain.getChildren()) {
-            VueCarte vueCarte = (VueCarte) node;
-            if (vueCarte.getCarte().getNom().equals(carteATrouver.getNom())) {
-                idASupprimer = cartesEnMain.getChildren().indexOf(vueCarte);
-                break;
-            }
-        }
-        if (Objects.isNull(idASupprimer))
-            return null;
-        return (VueCarte) cartesEnMain.getChildren().get(idASupprimer);
     }
 }

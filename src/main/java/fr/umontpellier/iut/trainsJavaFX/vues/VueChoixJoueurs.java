@@ -1,7 +1,6 @@
 package fr.umontpellier.iut.trainsJavaFX.vues;
 
 import fr.umontpellier.iut.trainsJavaFX.mecanique.ColorJoueur;
-import fr.umontpellier.iut.trainsJavaFX.mecanique.CouleurJoueur;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.plateau.Plateau;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;

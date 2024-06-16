@@ -172,6 +172,13 @@ public class VuePlateau extends Pane {
         });
     }
 
+    /**
+     * Remplacé par la version ImageView
+     * @param t
+     * @param j
+     * @param pionJoueur
+     */
+    @SuppressWarnings("unused")
     private void ajouteRail(Tuile t, Joueur j, Circle pionJoueur) {
         t.getRails().addListener((SetChangeListener<IJoueur>) change -> {
             if (t.hasRail(j)) {
@@ -180,6 +187,14 @@ public class VuePlateau extends Pane {
         });
     }
 
+    /**
+     * Remplacé par la version ImageView
+     * @param numPion
+     * @param centerX
+     * @param centerY
+     * @return
+    */
+    @SuppressWarnings("unused")
     private Circle creerPionJoueur(int numPion, double centerX, double centerY) {
         double posPion = DonneesGraphiques.posPion;
         double radius = DonneesGraphiques.rayonPion;
@@ -257,6 +272,12 @@ public class VuePlateau extends Pane {
         }
     }
 
+    /**
+     * Remplacé par la version ImageView
+     * @param t
+     * @param j
+     * @param c
+     */
     private void ajouteRailATuile(Tuile t, Joueur j, Circle c) {
         System.out.println("Un rail a été posé par le joueur " + j.getNom());
         c.setStyle("-fx-fill:" + CouleursJoueurs.couleursBackgroundJoueur.get(j.getCouleur()));
