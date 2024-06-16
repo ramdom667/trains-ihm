@@ -3,6 +3,7 @@ package fr.umontpellier.iut.trainsJavaFX.vues;
 import java.io.IOException;
 import java.text.Normalizer;
 import java.util.Locale;
+import java.util.Objects;
 
 import fr.umontpellier.iut.trainsJavaFX.GestionJeu;
 import fr.umontpellier.iut.trainsJavaFX.mecanique.cartes.Carte;
@@ -75,8 +76,25 @@ public class VueCarte extends Pane {
         return nbCarte;
     }
 
+    public void setNbCarte(Label nbCarte) {
+        this.nbCarte = nbCarte;
+    }
+
     public void setCarteChoisieListener(EventHandler<MouseEvent> quandCarteEstChoisie) {
         setOnMouseClicked(quandCarteEstChoisie);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        VueCarte vueCarte = (VueCarte) o;
+        return Objects.equals(carte, vueCarte.carte);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(carte);
     }
 
     public Carte getCarte() {

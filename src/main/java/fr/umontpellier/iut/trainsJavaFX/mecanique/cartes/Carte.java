@@ -6,6 +6,7 @@ import fr.umontpellier.iut.trainsJavaFX.mecanique.Joueur;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 
 public abstract class Carte implements Comparable<Carte>, ICarte {
     private final int cout;
@@ -74,5 +75,18 @@ public abstract class Carte implements Comparable<Carte>, ICarte {
             return this.nom.compareTo(o.nom);
         }
         return this.cout - o.cout;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Carte carte = (Carte) o;
+        return cout == carte.cout && valeur == carte.valeur && Objects.equals(nom, carte.nom);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(cout, nom, valeur);
     }
 }
