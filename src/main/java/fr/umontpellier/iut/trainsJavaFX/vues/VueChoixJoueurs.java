@@ -9,6 +9,7 @@ import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -72,7 +73,10 @@ public class VueChoixJoueurs extends Stage {
                     Label l=new Label("Joueur "+(i+1));
                     l.setStyle("-fx-background-color: "+ ColorJoueur.values()[i]);
                     TextField t= new TextField();
-                    listeJoueurs.getChildren().add(new HBox(l,t));
+                    HBox h = new HBox(l,t);
+                    h.setAlignment(Pos.CENTER);
+                    listeJoueurs.setSpacing(20);
+                    listeJoueurs.getChildren().add(h);
                 }
             }
         });

@@ -70,6 +70,7 @@ public class VueCarte extends Pane {
         this.setOnMouseExited(e -> {
             GestionJeu.getVueCarteEnGrand().setVisible(false);
         });
+
     }
 
     public Label getNbCarte() {
