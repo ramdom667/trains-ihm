@@ -18,6 +18,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
@@ -32,6 +33,8 @@ public class VueJoueurCourant extends AnchorPane {
     private Label instruction,nbprail,nbargent,nbpioche,nbdef,nbrecu;
     @FXML
     private Button passer;
+    @FXML
+    private ImageView argent, pioche, defausse;
     @FXML
     private HBox cartesEnMain;
 
@@ -60,9 +63,42 @@ public class VueJoueurCourant extends AnchorPane {
                 System.out.println("JoueurCourant a changé");
                 nbargent.textProperty().bind(GestionJeu.getJeu().joueurCourantProperty().get().argentProperty().asString());
                 nbprail.textProperty().bind(GestionJeu.getJeu().joueurCourantProperty().get().pointsRailsProperty().asString());
-                nbdef.textProperty().bind(new SimpleStringProperty(""+GestionJeu.getJeu().joueurCourantProperty().get().defausseProperty().size()));
-                nbpioche.textProperty().bind(new SimpleStringProperty(""+GestionJeu.getJeu().joueurCourantProperty().get().piocheProperty().size()));
-                nbrecu.textProperty().bind(new SimpleStringProperty(""+GestionJeu.getJeu().joueurCourantProperty().get().cartesRecuesProperty().size()));
+                StringBinding sb1 = new StringBinding() {
+                    {
+                        bind(GestionJeu.getJeu().joueurCourantProperty().get().defausseProperty());
+                    }
+
+                    @Override
+                    protected String computeValue() {
+                        return "" + GestionJeu.getJeu().joueurCourantProperty().get().defausseProperty().size();
+                    }
+                    
+                };
+                nbdef.textProperty().bind(sb1);
+                StringBinding sb2 = new StringBinding() {
+                    {
+                        bind(GestionJeu.getJeu().joueurCourantProperty().get().piocheProperty());
+                    }
+
+                    @Override
+                    protected String computeValue() {
+                        return "" + GestionJeu.getJeu().joueurCourantProperty().get().piocheProperty().size();
+                    }
+                    
+                };
+                nbpioche.textProperty().bind(sb2);
+                StringBinding sb3 = new StringBinding() {
+                    {
+                        bind(GestionJeu.getJeu().joueurCourantProperty().get().cartesRecuesProperty());
+                    }
+
+                    @Override
+                    protected String computeValue() {
+                        return "" + GestionJeu.getJeu().joueurCourantProperty().get().cartesRecuesProperty().size();
+                    }
+                    
+                };
+                nbrecu.textProperty().bind(sb3);
                 
                 cartesEnMain.getChildren().clear();
                 for (Carte carte : newValue.mainProperty()) {
@@ -72,12 +108,24 @@ public class VueJoueurCourant extends AnchorPane {
                         vueCarte.setOnMouseClicked(mouseEvent -> {
                             System.out.println("Carte de la main choisie");
                             newValue.uneCarteDeLaMainAEteChoisie(carte.getNom());
-
+                            GestionJeu.getVueChoix().setCarte(carte);
                         });
                         cartesEnMain.getChildren().add(vueCarte);
                     }
                 }
             }
+        });
+
+        argent.setOnMouseClicked(e -> {
+            GestionJeu.getJeu().joueurCourantProperty().get().recevoirArgentAEteChoisi();
+        });
+
+        pioche.setOnMouseClicked(e -> {
+            GestionJeu.getJeu().joueurCourantProperty().get().laPiocheAEteChoisie();
+        });
+
+        defausse.setOnMouseClicked(e -> {
+            GestionJeu.getJeu().joueurCourantProperty().get().laDefausseAEteChoisie();
         });
 
         StringBinding sb = new StringBinding() {
@@ -101,29 +149,16 @@ public class VueJoueurCourant extends AnchorPane {
             @Override
             public void onChanged(Change<? extends Carte> c) {
                 System.out.println("La main a changé");
-                c.next();
-                if (c.wasRemoved()) {
-                    System.out.println("Un ou plusieurs éléments ont été retirés de la main");
-                    cartesEnMain.getChildren().clear();
-                    for (Carte carte : GestionJeu.getJeu().joueurCourantProperty().get().mainProperty()) {
-
-                        VueCarte vueCarte = new VueCarte(carte, new SimpleIntegerProperty(GestionJeu.getJeu().joueurCourantProperty().get().mainProperty().count(carte.getNom())));
-                        if(!cartesEnMain.getChildren().contains(vueCarte)){
-                            vueCarte.setOnMouseClicked(mouseEvent -> {
-                                System.out.println("Carte de la main choisie");
-                                GestionJeu.getJeu().joueurCourantProperty().get().uneCarteDeLaMainAEteChoisie(carte.getNom());
-                            });
-                            cartesEnMain.getChildren().add(vueCarte);
-                        }
-
-                    }
-                }
-                if (c.wasAdded()) {
-                    System.out.println("Un ou plusieurs éléments ont été ajoutés de la main");
-                    for (Carte carte : c.getAddedSubList()) {
-                        VueCarte view = new VueCarte(carte, new SimpleIntegerProperty(GestionJeu.getJeu().joueurCourantProperty().get().mainProperty().count(carte.getNom())));
-                        if (!cartesEnMain.getChildren().contains(view))
-                            cartesEnMain.getChildren().add(view);
+                cartesEnMain.getChildren().clear();
+                for (Carte carte : GestionJeu.getJeu().joueurCourantProperty().get().mainProperty()) {
+                    VueCarte vueCarte = new VueCarte(carte, new SimpleIntegerProperty(GestionJeu.getJeu().joueurCourantProperty().get().mainProperty().count(carte.getNom())));
+                    if(!cartesEnMain.getChildren().contains(vueCarte)){
+                        vueCarte.setOnMouseClicked(mouseEvent -> {
+                            System.out.println("Carte de la main choisie");
+                            GestionJeu.getJeu().joueurCourantProperty().get().uneCarteDeLaMainAEteChoisie(carte.getNom());
+                            GestionJeu.getVueChoix().setCarte(carte);
+                        });
+                        cartesEnMain.getChildren().add(vueCarte);
                     }
                 }
             }

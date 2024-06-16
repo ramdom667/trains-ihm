@@ -23,6 +23,7 @@ public class VueDuJeu extends StackPane {
     private VueAutresJoueurs autresJoueurs;
     private VueReserve reserve;
     private VBox vboxJoueurs;
+    private VueChoix vueChoix;
     private VueResultats resultats;
 
     public VueDuJeu(IJeu jeu) {
@@ -44,16 +45,19 @@ public class VueDuJeu extends StackPane {
 
         vueCarteEnGrand = new VueCarteEnGrand();
         GestionJeu.setVueCarteEnGrand(vueCarteEnGrand);
+        vueChoix = new VueChoix();
+        GestionJeu.setVueChoix(vueChoix);
 
         
         rot.setCenter(contener);
-        setAlignment(reserve, Pos.CENTER);
         rot.setRight(reserve);
         rot.setBottom(vboxJoueurs);
 
-        this.getChildren().addAll(rot, vueCarteEnGrand);
+        this.getChildren().addAll(rot, vueChoix, vueCarteEnGrand);
+        setAlignment(vueChoix, Pos.BOTTOM_LEFT);
         
         vueCarteEnGrand.setVisible(false);
+        vueChoix.setVisible(false);
     }
 
     public void creerBindings() {
