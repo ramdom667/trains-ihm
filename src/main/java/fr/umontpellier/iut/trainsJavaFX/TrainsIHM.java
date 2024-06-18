@@ -23,6 +23,8 @@ public class TrainsIHM extends Application {
     private Stage primaryStage;
     private Jeu jeu;
 
+    private VueResultats resultats ;
+
     private final boolean avecVueChoixJoueurs = true;
 
     private final ListChangeListener<String> quandLesNomsJoueursSontDefinis = change -> {
